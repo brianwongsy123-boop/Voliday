@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProgrammeCard } from "@/components/cards";
-import { ArrowRight, Breadcrumbs, Section } from "@/components/ui";
+import { ArrowRight, Breadcrumbs, SdgIcon, Section } from "@/components/ui";
 import { sdgs } from "@/content/sdgs";
 import { communities, programmesForSdg } from "@/lib/content";
 import type { SdgNumber } from "@/content/types";
@@ -32,8 +32,8 @@ export default async function SdgPage({ params }: { params: Promise<{ number: st
       <header style={{ backgroundColor: s.color, color: s.textOnColor }}>
         <div className="container-x py-14 sm:py-20">
           <div className="[&_a]:!text-inherit [&_nav]:!text-inherit [&_span]:!text-inherit"><Breadcrumbs items={[{ href: "/", label: "Home" }, { href: "/sdgs", label: "SDGs" }, { label: `Goal ${s.number}` }]} /></div>
-          <p className="font-serif text-8xl leading-none sm:text-9xl">{s.number}</p>
-          <h1 className="mt-4 text-4xl sm:text-6xl" style={{ color: s.textOnColor }}>{s.name}</h1>
+          <SdgIcon n={s.number as SdgNumber} size={160} decorative className="shadow-xl ring-4 ring-white/40" />
+          <h1 className="mt-6 text-4xl sm:text-6xl" style={{ color: s.textOnColor }}>{s.name}</h1>
           <p className="mt-5 max-w-2xl text-xl leading-relaxed">{s.plain}</p>
         </div>
       </header>

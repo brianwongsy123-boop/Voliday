@@ -21,19 +21,19 @@ export function AseanMap() {
   const sg = project(1.35, 103.82);
 
   return (
-    <div className="relative overflow-hidden rounded-[var(--radius-card)] bg-[#dfe7e3] ring-1 ring-sand-300">
+    <div className="relative overflow-hidden rounded-[var(--radius-card)] bg-[#e8eef0] ring-1 ring-sand-300">
       <div className="relative" style={{ aspectRatio: `${MAP_WIDTH} / ${MAP_HEIGHT}` }}>
         <svg viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} className="absolute inset-0 h-full w-full" role="img" aria-labelledby="map-title map-desc">
           <title id="map-title">Map of Southeast Asia</title>
           <desc id="map-desc">Sample partner communities in Laos, Cambodia, Indonesia, Vietnam, the Philippines and Thailand. Use the list of communities below the map to explore each one.</desc>
           <defs>
             <pattern id="sea-lines" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
-              <path d="M0 7h14" stroke="#cbd8d2" strokeWidth="1" />
+              <path d="M0 7h14" stroke="#d7e0e3" strokeWidth="1" />
             </pattern>
           </defs>
           <rect width={MAP_WIDTH} height={MAP_HEIGHT} fill="url(#sea-lines)" />
           {MAP_SHAPES.map((s) => (
-            <path key={s.name} d={s.d} fill={s.asean ? "#f3ecdd" : "#e6e2d6"} stroke={s.asean ? "#b9a988" : "#cfc8b6"} strokeWidth={s.asean ? 0.9 : 0.6} strokeLinejoin="round" />
+            <path key={s.name} d={s.d} fill={s.asean ? "#ffffff" : "#f1f3f1"} stroke={s.asean ? "#9aa59b" : "#cfd5cf"} strokeWidth={s.asean ? 0.9 : 0.6} strokeLinejoin="round" />
           ))}
           <g aria-hidden="true">
             <circle cx={sg.x} cy={sg.y} r="4" fill="#1f3b2d" />

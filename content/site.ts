@@ -29,7 +29,7 @@ export const nav = [
 ];
 
 export const footerNav = [
-  { title: "Explore", links: [ { href: "/programmes", label: "Find a programme" }, { href: "/plan-a-trip", label: "Trip planner" }, { href: "/communities", label: "Communities" }, { href: "/sdgs", label: "SDG explorer" }, { href: "/homestays", label: "Homestays" } ] },
+  { title: "Explore", links: [ { href: "/programmes", label: "Find a programme" }, { href: "/plan-a-trip", label: "Trip planner" }, { href: "/communities", label: "Communities" }, { href: "/sdgs", label: "SDG explorer" }, { href: "/sdg-progress", label: "SDG progress in Asia-Pacific" }, { href: "/homestays", label: "Homestays" } ] },
   { title: "Who it's for", links: [ { href: "/skills-expeditions", label: "Professionals" }, { href: "/schools", label: "Schools & universities" }, { href: "/partner", label: "Communities & NGOs" }, { href: "/partner#companies", label: "Companies & sponsors" } ] },
   { title: "Voliday", links: [ { href: "/about", label: "About" }, { href: "/approach", label: "Our approach & ethics" }, { href: "/impact", label: "Impact" }, { href: "/journal", label: "Journal" }, { href: "/faq", label: "FAQ" }, { href: "/contact", label: "Contact" } ] },
 ];

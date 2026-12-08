@@ -4,7 +4,7 @@ import { sdgs } from "@/content/sdgs";
 import { articles, communities, programmes } from "@/lib/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPaths = ["", "/programmes", "/communities", "/skills-expeditions", "/schools", "/homestays", "/impact", "/approach", "/partner", "/sdgs", "/plan-a-trip", "/journal", "/about", "/faq", "/contact"];
+  const staticPaths = ["", "/programmes", "/communities", "/skills-expeditions", "/schools", "/homestays", "/impact", "/approach", "/partner", "/sdgs", "/sdg-progress", "/plan-a-trip", "/journal", "/about", "/faq", "/contact"];
   const paths = [
     ...staticPaths,
     ...programmes.map((p) => `/programmes/${p.slug}`),

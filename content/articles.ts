@@ -8,7 +8,7 @@ export const articles: Article[] = [
     dek: "One-off volunteer trips often leave half-finished projects behind. Here is how a multi-year model is designed to avoid that.",
     date: "2026-10-01",
     readingMinutes: 5,
-    image: { key: "journalModel", alt: "Layered hills at dusk in warm terracotta and green tones" },
+    image: { key: "journalModel", alt: "Several people stacking their hands together" },
     body: [
       { type: "p", text: "A well-meaning group arrives, builds something in a week and leaves. A year later the pump is broken, nobody knows how to fix it and the next group starts a different project. Many people who work in community development will recognise this pattern." },
       { type: "h2", text: "Three kinds of visitor, one plan" },
@@ -25,7 +25,7 @@ export const articles: Article[] = [
     dek: "Our ethics are written down and non-negotiable. Here they are, and why each one matters.",
     date: "2026-10-15",
     readingMinutes: 4,
-    image: { key: "journalEthics", alt: "Soft green rice terraces in morning light" },
+    image: { key: "journalEthics", alt: "A circle of hands reaching into the centre" },
     body: [
       { type: "p", text: "Volunteer travel has a mixed record. Some programmes have harmed the people they were meant to help. We think it is important to say clearly what we will not do." },
       { type: "ul", items: ["We will never run orphanage visits or 'orphanage tourism'.", "Visitors will never have unsupervised contact with children.", "We will never start a project the community has not asked for.", "We will never use photos of community members without their consent.", "We will never use images that present people as objects of pity."] },
@@ -40,7 +40,7 @@ export const articles: Article[] = [
     dek: "Big numbers are easy to publish. We would rather publish useful ones. This is our approach to measurement.",
     date: "2026-11-02",
     readingMinutes: 4,
-    image: { key: "journalMeasure", alt: "An abstract illustration of a ledger in muted green tones" },
+    image: { key: "journalMeasure", alt: "Seedlings sprouting in small pots, seen from above" },
     body: [
       { type: "p", text: "'People reached' can mean almost anything. We want our numbers to describe real outcomes that communities care about, and to be clear about what we do not know." },
       { type: "h2", text: "Principles" },

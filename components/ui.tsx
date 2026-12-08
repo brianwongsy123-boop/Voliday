@@ -1,6 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { getSdg } from "@/content/sdgs";
+import { getSdg, sdgIcon, USE_OFFICIAL_SDG_ICONS } from "@/content/sdgs";
 import type { SdgNumber, Track } from "@/content/types";
 import { TRACKS } from "@/lib/content";
 import { t } from "@/content/site";
@@ -48,20 +49,35 @@ export function PageHeader({ eyebrow, title, lede, children }: { eyebrow?: strin
   );
 }
 
-/** Square numbered tile in the goal's official colour. Custom design: not the UN emblem. */
-export function SdgTile({ n, size = "md", href, showName = true }: { n: SdgNumber; size?: "sm" | "md" | "lg"; href?: string; showName?: boolean }) {
+/** Square SDG icon: the official UN icon, or a numbered colour tile if USE_OFFICIAL_SDG_ICONS is false. */
+export function SdgIcon({ n, size = 44, className = "", decorative = false }: { n: SdgNumber; size?: number; className?: string; decorative?: boolean }) {
   const s = getSdg(n);
-  const sizes = { sm: "h-16 w-16 p-1.5 text-[9px]", md: "h-28 w-full p-3 text-xs", lg: "h-40 w-full p-4 text-sm" };
-  const num = { sm: "text-xl", md: "text-3xl", lg: "text-5xl" };
-  const inner = (
-    <span className={`flex flex-col justify-between rounded-lg font-semibold leading-tight ${sizes[size]}`} style={{ backgroundColor: s.color, color: s.textOnColor }}>
-      <span className={`font-serif ${num[size]} leading-none`}>{n}</span>
-      {showName && <span className="text-balance">{s.name}</span>}
+  if (USE_OFFICIAL_SDG_ICONS) {
+    return <Image src={sdgIcon(n)} alt={decorative ? "" : `SDG ${n}: ${s.name}`} width={size} height={size} className={`rounded-[3px] ${className}`} style={{ width: size, height: size }} />;
+  }
+  return (
+    <span className={`grid place-items-center rounded-[3px] font-serif font-semibold ${className}`} style={{ width: size, height: size, backgroundColor: s.color, color: s.textOnColor, fontSize: size * 0.42 }} aria-hidden={decorative || undefined} role={decorative ? undefined : "img"} aria-label={decorative ? undefined : `SDG ${n}: ${s.name}`}>
+      {n}
+    </span>
+  );
+}
+
+/** Responsive square tile for grids. Uses the official icon when enabled. */
+export function SdgTile({ n, href }: { n: SdgNumber; href?: string; size?: "sm" | "md" | "lg"; showName?: boolean }) {
+  const s = getSdg(n);
+  const inner = USE_OFFICIAL_SDG_ICONS ? (
+    <span className="relative block aspect-square overflow-hidden rounded-md">
+      <Image src={sdgIcon(n)} alt={href ? "" : `SDG ${n}: ${s.name}`} fill sizes="(min-width: 768px) 12vw, 30vw" className="object-cover" />
+    </span>
+  ) : (
+    <span className="flex aspect-square flex-col justify-between rounded-md p-3 text-xs font-semibold leading-tight" style={{ backgroundColor: s.color, color: s.textOnColor }}>
+      <span className="font-serif text-3xl leading-none">{n}</span>
+      <span className="text-balance">{s.name}</span>
     </span>
   );
   if (!href) return <span className="block" title={`SDG ${n}: ${s.name}`}>{inner}</span>;
   return (
-    <Link href={href} className="block rounded-lg transition-transform duration-200 hover:-translate-y-1" aria-label={`SDG ${n}: ${s.name}`}>
+    <Link href={href} className="block rounded-md transition-transform duration-200 hover:-translate-y-1 hover:shadow-lg" aria-label={`SDG ${n}: ${s.name}`}>
       {inner}
     </Link>
   );

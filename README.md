@@ -43,6 +43,7 @@ All content lives in **`/content`** as typed TypeScript files. The types are in 
 | `content/articles.ts` | Journal articles (simple blocks: paragraph, heading, list, quote) |
 | `content/faqs.ts` | FAQ entries, grouped by category |
 | `content/images.ts` | **The image registry.** Swap any image here (see below) |
+| `content/sdgProgress.ts` | **Real data:** Asia-Pacific SDG progress from UN ESCAP's 2025 report, and the "most pressing" goals shown on the home page and `/sdg-progress` |
 
 ### Common tasks
 
@@ -53,13 +54,17 @@ All content lives in **`/content`** as typed TypeScript files. The types are in 
 
 ### Swapping images
 
-Images are drawn as designed illustrations until you provide a photo. In `content/images.ts`:
+Photos live in `public/images/` and are listed in `content/images.ts`. The current photos are Unsplash stock images (free under the Unsplash License), labelled on the site as stock: they are not Voliday participants or communities. Any key without a `src` falls back to a designed illustration. To change one:
 
 1. Put the photo in `public/images/` (e.g. `public/images/laos-hills.jpg`).
 2. Add `src: "/images/laos-hills.jpg"` (and a `credit`) to that key.
 3. Update the `alt` text where the image key is used in `/content`.
 
 For remote images (e.g. Unsplash), also add the host to `images.remotePatterns` in `next.config.ts`.
+
+### SDG icons
+
+The official SDG icons (from sdgs.un.org) are in `public/sdg/`. The UN permits their informational use, unaltered and with a disclaimer (shown in the footer, set in `content/sdgs.ts`). Fundraising or commercial use needs UN permission, so check the UN's [SDG communications guidelines](https://www.un.org/sustainabledevelopment/news/communications-material/) before launch. Set `USE_OFFICIAL_SDG_ICONS = false` in `content/sdgs.ts` to switch back to Voliday's own colour tiles.
 
 **Image rules:** no images of children, no "poverty imagery", and only photos of community members with documented consent.
 
@@ -143,4 +148,6 @@ UI strings live in `content/site.ts` under `strings.en`, read through `t(key)`. 
 - [ ] Real Privacy Policy and Terms reviewed by a qualified adviser.
 - [ ] Connect `lib/submit.ts` to a form service or backend.
 - [ ] Set the production domain and contact email in `content/site.ts`.
-- [ ] Add photos (with consent) via `content/images.ts`.
+- [ ] Replace stock photos with your own (with consent) via `content/images.ts`.
+- [ ] Confirm permission to use the official SDG icons on a fee-charging site (or switch to custom tiles).
+- [ ] Refresh `content/sdgProgress.ts` when ESCAP publishes a new progress report.

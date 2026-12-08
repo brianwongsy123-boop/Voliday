@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { footerNav, site } from "@/content/site";
+import { SDG_DISCLAIMER } from "@/content/sdgs";
 import { Logo } from "./Logo";
 
 export function Footer() {
@@ -34,7 +35,7 @@ export function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col gap-4 py-6 text-xs text-forest-200 md:flex-row md:items-center md:justify-between">
-          <p className="max-w-2xl"><strong className="text-sand-100">Sample content:</strong> {site.sampleNotice}</p>
+          <div className="max-w-2xl space-y-2"><p><strong className="text-sand-100">Sample content:</strong> {site.sampleNotice}</p><p>{SDG_DISCLAIMER}</p></div>
           <ul className="flex gap-5">
             <li><Link href="/privacy" className="hover:text-white">Privacy</Link></li>
             <li><Link href="/terms" className="hover:text-white">Terms</Link></li>

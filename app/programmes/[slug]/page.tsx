@@ -7,7 +7,7 @@ import { CostBreakdown } from "@/components/charts";
 import { Form, type FieldDef } from "@/components/Form";
 import { JsonLd } from "@/components/JsonLd";
 import { Timeline } from "@/components/Timeline";
-import { ArrowRight, Breadcrumbs, CheckList, SampleBadge, SdgTag, TrackBadge } from "@/components/ui";
+import { ArrowRight, Breadcrumbs, CheckList, SampleBadge, SdgIcon, SdgTag, TrackBadge } from "@/components/ui";
 import { getSdg } from "@/content/sdgs";
 import { site } from "@/content/site";
 import { COUNTRIES, DIFFICULTY, formatPriceRange, getCommunity, getHomestay, GROUP_TYPES, MONTHS, programmes, programmesForCommunity, TRACKS } from "@/lib/content";
@@ -160,7 +160,7 @@ export default async function ProgrammePage({ params }: { params: Promise<{ slug
                 const s = getSdg(n);
                 return (
                   <li key={n} className="flex gap-3 rounded-xl bg-sand-50 p-4 ring-1 ring-sand-300">
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-md font-serif text-lg font-semibold" style={{ backgroundColor: s.color, color: s.textOnColor }} aria-hidden="true">{n}</span>
+                    <SdgIcon n={n} size={56} decorative className="shrink-0" />
                     <span>
                       <Link href={`/sdgs/${n}`} className="font-semibold hover:underline">SDG {n}: {s.name}</Link>
                       <span className="mt-0.5 block text-sm text-muted">{s.plain}</span>

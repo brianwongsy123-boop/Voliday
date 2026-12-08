@@ -75,7 +75,7 @@ export const programmes: Programme[] = [
       thisVisit: "Turns that priority into a design and maintenance plan the committee signs off.",
       next: "University Service-Learning Journeys help local workers lay pipe and build tap stands.",
     },
-    image: { key: "laosRiver", alt: "Morning mist over a river valley surrounded by forested hills" },
+    image: { key: "laosRiver", alt: "An engineer sketching technical drawings at a desk" },
   },
   {
     slug: "cambodia-cooperative-bookkeeping",
@@ -115,7 +115,7 @@ export const programmes: Programme[] = [
       thisVisit: "Delivers a ledger and member report the treasurer can run alone.",
       next: "A market-access expedition uses the new costing data to negotiate with buyers.",
     },
-    image: { key: "ledger", alt: "An open notebook with handwritten columns next to a cup of tea" },
+    image: { key: "ledger", alt: "Colleagues taking notes around a wooden table" },
   },
   {
     slug: "riau-mangrove-weekend",
@@ -157,7 +157,7 @@ export const programmes: Programme[] = [
       thisVisit: "Adds new seedlings and a fresh round of survival data.",
       next: "Next season's groups replant gaps identified in your data.",
     },
-    image: { key: "mangroves", alt: "Mangrove roots in clear, shallow water at low tide" },
+    image: { key: "mangroves", alt: "Cupped hands holding soil and a young green seedling" },
     ageMin: 13,
   },
   {
@@ -206,7 +206,7 @@ export const programmes: Programme[] = [
       thisVisit: "Completes one build phase of a priority household's home.",
       next: "The next university team continues the build; farming trials are reviewed.",
     },
-    image: { key: "mekong", alt: "A wooden boat on a wide brown river lined with palms" },
+    image: { key: "mekongBuild", alt: "Volunteers lifting and stacking boxes together" },
     ageMin: 18,
   },
   {
@@ -249,7 +249,7 @@ export const programmes: Programme[] = [
       thisVisit: "Installs the first array and trains local technicians.",
       next: "Remote and in-person mentoring for technicians; expansion planned by the cooperative.",
     },
-    image: { key: "solar", alt: "Solar panels angled toward the sun in front of tropical trees" },
+    image: { key: "solar", alt: "An electrician in a hard hat and gloves working on an electrical panel" },
   },
   {
     slug: "chiang-rai-craft-branding",
@@ -290,7 +290,7 @@ export const programmes: Programme[] = [
       thisVisit: "Delivers a brand the group owns and controls.",
       next: "University students support digital skills clubs for online selling.",
     },
-    image: { key: "weaving", alt: "Close-up of hand-woven indigo and red textile on a wooden loom" },
+    image: { key: "weaving", alt: "Two colleagues working together at a laptop in a busy workshop" },
   },
   {
     slug: "laos-village-homestay",
@@ -329,7 +329,7 @@ export const programmes: Programme[] = [
       thisVisit: "Brings income to host families and the village water fund.",
       next: "Homestay income continues after the water system is handed over.",
     },
-    image: { key: "homestayInterior", alt: "A simple wooden guest room with a mosquito net and woven mat" },
+    image: { key: "homestayInterior", alt: "Four friends with their arms around each other, watching the sun set over hills" },
   },
   {
     slug: "cambodia-classroom-repair-reading",
@@ -380,7 +380,7 @@ export const programmes: Programme[] = [
       thisVisit: "Repairs one classroom and supplies reading-club materials.",
       next: "The next school group repairs the second classroom.",
     },
-    image: { key: "classroom", alt: "An empty, sunlit classroom with wooden desks and a chalkboard" },
+    image: { key: "classroom", alt: "An empty classroom with rows of desks and a chalkboard" },
     ageMin: 15,
   },
   {
@@ -420,7 +420,7 @@ export const programmes: Programme[] = [
       thisVisit: "Tests guest limits and guided routes set by the community.",
       next: "Homestays grow only as far as the tourism committee decides.",
     },
-    image: { key: "palawanCoast", alt: "Limestone cliffs rising from turquoise water along a quiet coast" },
+    image: { key: "palawanCoast", alt: "Turquoise water between steep forested limestone cliffs" },
   },
   {
     slug: "chiang-rai-digital-skills-clubs",
@@ -466,7 +466,7 @@ export const programmes: Programme[] = [
       thisVisit: "Builds members' skills to sell directly online.",
       next: "Craft homestays open for visitors.",
     },
-    image: { key: "crafts", alt: "Hand-dyed indigo textiles drying on a bamboo rail" },
+    image: { key: "crafts", alt: "Four colleagues gathered around a laptop, smiling" },
     ageMin: 18,
   },
 ];

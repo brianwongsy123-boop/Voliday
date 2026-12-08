@@ -183,7 +183,7 @@ export function Artwork({ image, className = "", priority = false, sizes = "(min
   if (entry.src) {
     return (
       <div className={`relative overflow-hidden ${className}`}>
-        <Image src={entry.src} alt={image.alt} fill sizes={sizes} priority={priority} className="object-cover" />
+        <Image src={entry.src} alt={image.alt} fill sizes={sizes} preload={priority} loading={priority ? "eager" : undefined} fetchPriority={priority ? "high" : undefined} quality={70} className="object-cover" />
       </div>
     );
   }

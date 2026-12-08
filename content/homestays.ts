@@ -16,7 +16,7 @@ export const homestays: Homestay[] = [
       { label: "Host household B", household: "A family of five; the eldest daughter speaks some English", livelihood: "Vegetable gardens and weaving", rooms: "2 rooms (4 guests)", hostingSince: 2024, shares: ["Garden walks", "Traditional weaving"] },
       { label: "Host household C", household: "A retired teacher and her son's family", livelihood: "Small shop and fruit trees", rooms: "1 shared room (3 guests)", hostingSince: 2025, shares: ["Village history", "Lao language basics"] },
     ],
-    image: { key: "homestayInterior", alt: "A simple wooden guest room with a mosquito net and woven mat" },
+    image: { key: "homestayInterior", alt: "Four friends with their arms around each other, watching the sun set over hills" },
   },
   {
     slug: "siem-reap-homestays",
@@ -32,7 +32,7 @@ export const homestays: Homestay[] = [
       { label: "Host household B", household: "The cooperative treasurer's family", livelihood: "Rice farming and a small mill", rooms: "2 rooms (5 guests)", hostingSince: 2024, shares: ["How the mill works", "Palm-sugar making"] },
       { label: "Host household C", household: "A young couple with a home garden", livelihood: "Vegetables and chickens", rooms: "1 room (3 guests)", hostingSince: 2025, shares: ["Garden-to-table meals"] },
     ],
-    image: { key: "stiltHouse", alt: "A raised wooden house surrounded by green rice fields" },
+    image: { key: "stiltHouse", alt: "Golden fields stretching to the horizon at sunrise" },
   },
   {
     slug: "riau-homestays",
@@ -47,7 +47,7 @@ export const homestays: Homestay[] = [
       { label: "Host household A", household: "A fisher and his family", livelihood: "Inshore fishing and crab traps", rooms: "Group room (8 guests)", hostingSince: 2023, shares: ["How crab traps work", "Seafood cooking"] },
       { label: "Host household B", household: "The fishers' group's nursery lead and family", livelihood: "Fishing and mangrove nursery", rooms: "2 rooms (6 guests)", hostingSince: 2023, shares: ["Nursery techniques"] },
     ],
-    image: { key: "stiltSea", alt: "Wooden houses on stilts over calm turquoise water" },
+    image: { key: "stiltSea", alt: "Wooden longtail boats on a turquoise beach beneath limestone cliffs" },
   },
   {
     slug: "mekong-homestays",
@@ -62,7 +62,7 @@ export const homestays: Homestay[] = [
       { label: "Host household A", household: "A family who moved into a raised home this year", livelihood: "Fruit orchard and rice", rooms: "Group room (6 guests)", hostingSince: 2025, shares: ["Life before and after the new house"] },
       { label: "Host household B", household: "An extended family with a boat", livelihood: "Rice-shrimp farming", rooms: "2 rooms (6 guests)", hostingSince: 2024, shares: ["Canal boat rides", "Rice-shrimp rotation"] },
     ],
-    image: { key: "mekong", alt: "A wooden boat on a wide brown river lined with palms" },
+    image: { key: "mekong", alt: "Young green crops growing in rows of dark soil" },
   },
   {
     slug: "palawan-homestays",
@@ -77,7 +77,7 @@ export const homestays: Homestay[] = [
       { label: "Host household A", household: "A family running a small store", livelihood: "Store and seaweed farming", rooms: "1 twin room", hostingSince: 2025, shares: ["Seaweed farming"] },
       { label: "Host household B", household: "A tourism committee member's family", livelihood: "Fishing and guiding", rooms: "2 rooms (4 guests)", hostingSince: 2025, shares: ["Coastal walks", "Local cooking"] },
     ],
-    image: { key: "palawanCoast", alt: "Limestone cliffs rising from turquoise water along a quiet coast" },
+    image: { key: "palawanCoast", alt: "Turquoise water between steep forested limestone cliffs" },
   },
   {
     slug: "chiang-rai-homestays",
@@ -92,6 +92,6 @@ export const homestays: Homestay[] = [
       { label: "Host household A", household: "A weaver, her husband and two teenagers", livelihood: "Weaving and tea", rooms: "1 room (2 guests)", hostingSince: 2024, shares: ["Natural dyeing", "Tea picking"] },
       { label: "Host household B", household: "The group's founding members' household", livelihood: "Embroidery and vegetables", rooms: "2 rooms (4 guests)", hostingSince: 2024, shares: ["Pattern meanings (as the group allows)"] },
     ],
-    image: { key: "crafts", alt: "Hand-dyed indigo textiles drying on a bamboo rail" },
+    image: { key: "crafts", alt: "Four colleagues gathered around a laptop, smiling" },
   },
 ];

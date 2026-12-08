@@ -3,9 +3,12 @@ import { Artwork } from "@/components/Artwork";
 import { AseanMap } from "@/components/AseanMap";
 import { ProgrammeCard } from "@/components/cards";
 import { NewsletterForm } from "@/components/NewsletterForm";
-import { ArrowRight, Check, Placeholder, SampleBadge, Section, SectionHeading, SdgTile, StatBlock } from "@/components/ui";
+import { ArrowRight, Check, Placeholder, SampleBadge, SdgIcon, Section, SectionHeading, SdgTile, StatBlock } from "@/components/ui";
 import { site } from "@/content/site";
-import { activeSdgs, communities, formatNumber, formatSgd, impact, programmes, TRACKS } from "@/lib/content";
+import { images } from "@/content/images";
+import { getSdg } from "@/content/sdgs";
+import { headlineFacts, pressingGoals } from "@/content/sdgProgress";
+import { activeSdgs, communities, formatNumber, formatSgd, impact, programmes, programmesForSdg, TRACKS } from "@/lib/content";
 import type { Track } from "@/content/types";
 
 const steps = [
@@ -29,41 +32,37 @@ const featuredSlugs = ["riau-mangrove-weekend", "laos-gravity-water-engineering"
 export default function Home() {
   const featured = featuredSlugs.map((s) => programmes.find((p) => p.slug === s)!);
   const trackImages: Record<Track, { key: string; alt: string }> = {
-    skills: { key: "solar", alt: "Illustration of solar panels under a warm sun" },
-    "service-learning": { key: "mangroves", alt: "Illustration of mangrove trees growing in shallow water" },
-    homestay: { key: "stiltHouse", alt: "Illustration of a raised wooden house among rice fields" },
+    skills: { key: "ledger", alt: "Colleagues taking notes around a wooden table" },
+    "service-learning": { key: "lecture", alt: "Adults listening to a presentation in a seminar room" },
+    homestay: { key: "stiltSea", alt: "Wooden longtail boats on a turquoise beach beneath limestone cliffs" },
   };
 
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden" aria-labelledby="hero-title">
-        <div className="container-x grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-24">
-          <div>
-            <p className="eyebrow mb-5">Community-led volunteer travel · Southeast Asia</p>
-            <h1 id="hero-title" className="text-[2.75rem] leading-[1.02] sm:text-6xl lg:text-7xl">
+      <section className="relative isolate overflow-hidden bg-forest-950" aria-labelledby="hero-title">
+        <Artwork image={{ key: "hero", alt: "Two volunteers in caps and gloves collecting litter on a sandy beach" }} priority className="!absolute inset-0 -z-10 h-full w-full" sizes="100vw" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-forest-950/90 via-forest-950/65 to-forest-950/10" aria-hidden="true" />
+        <div className="container-x flex min-h-[78vh] flex-col justify-center py-20 sm:min-h-[82vh]">
+          <div className="max-w-2xl">
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-terracotta-200">Community-led volunteer travel · Southeast Asia</p>
+            <h1 id="hero-title" className="text-[2.75rem] leading-[1.02] !text-white sm:text-6xl lg:text-7xl">
               Your skills.
               <br />
-              <em className="font-normal text-terracotta-600">Their plan.</em>
+              <em className="font-normal text-terracotta-200">Their plan.</em>
               <br />
               Lasting change.
             </h1>
-            <p className="lede mt-7 max-w-xl">
+            <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/85 sm:text-xl">
               We build multi-year partnerships with communities across ASEAN. They decide what&apos;s needed; professionals, students and homestay guests come back year after year to help deliver it.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/programmes" className="btn-primary">Find a programme <ArrowRight /></Link>
-              <Link href="/schools" className="btn-ghost">For schools</Link>
-            </div>
-          </div>
-          <div className="relative">
-            <Artwork image={{ key: "hero", alt: "Illustration of layered green hills under a pale sun" }} priority className="aspect-[4/5] rounded-[1.5rem] sm:aspect-[5/4] lg:aspect-[4/5]" sizes="(min-width: 1024px) 45vw, 100vw" />
-            <div className="absolute -bottom-5 left-4 right-4 rounded-xl bg-sand-50/95 p-4 shadow-xl ring-1 ring-sand-300 backdrop-blur sm:left-auto sm:right-6 sm:w-72">
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted">Expertise · Hands · Income</p>
-              <p className="mt-1 font-serif text-lg leading-snug text-forest-900">Coming back year after year, so communities grow more self-sufficient.</p>
+              <Link href="/programmes" className="btn-light">Find a programme <ArrowRight /></Link>
+              <Link href="/schools" className="btn rounded-full text-white ring-1 ring-white/60 hover:bg-white/10">For schools</Link>
             </div>
           </div>
         </div>
+        <p className="absolute right-4 bottom-3 text-[10px] text-white/60">Stock photo · Unsplash</p>
       </section>
 
       {/* How it works */}
@@ -79,6 +78,34 @@ export default function Home() {
           ))}
         </ol>
       </Section>
+
+      {/* People */}
+      <section className="py-16 sm:py-20" aria-labelledby="people-title">
+        <div className="container-x">
+          <div className="mb-10 grid gap-6 lg:grid-cols-2 lg:items-end">
+            <div>
+              <p className="eyebrow mb-3">The people who make it work</p>
+              <h2 id="people-title" className="text-3xl leading-tight sm:text-4xl lg:text-5xl">Professionals, students and local teams, side by side</h2>
+            </div>
+            <p className="lede">Engineers and designers plan with community committees. Student groups build alongside local builders. Local coordinators lead every trip, and host families welcome every visitor.</p>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:grid-rows-2">
+            {[
+              { key: "crafts", label: "Skills Expeditions", cls: "col-span-2 row-span-2 aspect-[4/3] lg:aspect-auto" },
+              { key: "students", label: "Service-Learning Journeys", cls: "aspect-square" },
+              { key: "solar", label: "Technical skills", cls: "aspect-square" },
+              { key: "mangroves", label: "Restoration work", cls: "aspect-square" },
+              { key: "homestayInterior", label: "Community Homestays", cls: "aspect-square" },
+            ].map((t) => (
+              <figure key={t.label} className={`reveal group relative overflow-hidden rounded-[var(--radius-card)] ${t.cls}`}>
+                <Artwork image={{ key: t.key, alt: images[t.key]?.alt ?? "" }} className="!absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-105" sizes="(min-width: 1024px) 25vw, 50vw" />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4 pt-10 text-sm font-semibold text-white">{t.label}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="mt-3 text-xs text-muted">Stock photos from Unsplash, shown for illustration. They are not Voliday participants or partner communities.</p>
+        </div>
+      </section>
 
       {/* Tracks */}
       <Section labelledBy="tracks-title">
@@ -112,13 +139,40 @@ export default function Home() {
           lede="Select a goal to see programmes that address it."
           action={<Link href="/sdgs" className="btn-ghost">Explore all 17 goals</Link>}
         />
-        <ul className="reveal grid grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-6">
+        <ul className="reveal grid grid-cols-4 gap-2 sm:grid-cols-7 lg:grid-cols-13">
           {activeSdgs().map((n) => (
             <li key={n}>
               <SdgTile n={n} href={`/programmes?sdg=${n}`} />
             </li>
           ))}
         </ul>
+      </Section>
+
+      {/* Where help is needed most */}
+      <Section tone="sand" labelledBy="pressing-title">
+        <SectionHeading
+          id="pressing-title"
+          eyebrow="Where help is needed most"
+          title="Asia-Pacific is off track. These goals are furthest behind."
+          lede={<>According to the UN&apos;s latest regional data, only {headlineFacts[0].value} measurable targets are on track for 2030, and climate action is going backwards. We point our programmes at the goals that need it most.</>}
+          action={<Link href="/sdg-progress" className="btn-primary">See the full progress data <ArrowRight /></Link>}
+        />
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {pressingGoals.map((g) => {
+                        const count = programmesForSdg(g.sdg).length;
+            return (
+              <li key={g.sdg} className="reveal">
+                <Link href={`/sdg-progress#goal-${g.sdg}`} className="group flex h-full flex-col rounded-[var(--radius-card)] bg-white p-5 ring-1 ring-sand-300 transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-card)]">
+                  <SdgIcon n={g.sdg} size={72} decorative />
+                  <p className="mt-4 font-serif text-lg leading-snug text-forest-900">{getSdg(g.sdg).name}</p>
+                  <p className="mt-1 text-sm font-semibold text-terracotta-700">{g.escapStatus}</p>
+                  <span className="mt-auto flex items-center gap-1 pt-4 text-sm font-medium text-muted group-hover:text-terracotta-700">{count} programme{count === 1 ? "" : "s"} <ArrowRight /></span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="mt-6 text-xs text-muted">Source: UN ESCAP, Asia and the Pacific SDG Progress Report 2025. Covers the whole Asia-Pacific region.</p>
       </Section>
 
       {/* Map */}

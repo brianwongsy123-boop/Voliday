@@ -25,6 +25,18 @@ export const sdgs: Sdg[] = [
   { number: 17, name: "Partnerships for the Goals", color: "#19486A", textOnColor: "#ffffff", plain: "Governments, businesses and communities need to work together to reach the goals.", howWeHelp: "Every project is a long-term partnership between a community, visitors, local staff and sponsors." },
 ];
 
+/**
+ * Official SDG icons (from sdgs.un.org) are stored in /public/sdg/sdg-<n>.jpg.
+ * The UN allows the icons to be used for informational purposes, unaltered, with a
+ * disclaimer (see SDG_DISCLAIMER). Fundraising or commercial use needs UN permission:
+ * check https://www.un.org/sustainabledevelopment/news/communications-material/ before launch.
+ * Set to false to fall back to Voliday's own numbered colour tiles.
+ */
+export const USE_OFFICIAL_SDG_ICONS = true;
+export const sdgIcon = (n: SdgNumber) => `/sdg/sdg-${n}.jpg`;
+export const SDG_DISCLAIMER =
+  "The content of this website has not been approved by the United Nations and does not reflect the views of the United Nations or its officials or Member States. SDG icons are used for informational purposes only.";
+
 export const getSdg = (n: SdgNumber): Sdg => sdgs.find((s) => s.number === n)!;
 
 /** Goals Voliday currently works on (derived from programme data in lib/content.ts) */
