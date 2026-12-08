@@ -1,16 +1,36 @@
-/** Voliday wordmark: a simple serif wordmark with a returning-arc mark ("we come back"). */
-export function Logo({ className = "", invert = false }: { className?: string; invert?: boolean }) {
-  const ink = invert ? "#f6f1e7" : "#1f3b2d";
+/**
+ * Voliday logo: two interlocking rings (green and terracotta) with a lowercase serif wordmark.
+ * `invert` is for dark backgrounds: the green ring and wordmark turn cream.
+ */
+export const LOGO_GREEN = "#2b4c3b";
+export const LOGO_CLAY = "#b76747";
+export const LOGO_CREAM = "#f3ede2";
+
+export function LogoMark({ className = "h-8 w-auto", invert = false }: { className?: string; invert?: boolean }) {
+  const left = invert ? LOGO_CREAM : LOGO_GREEN;
+  // Each logo instance needs its own clip id when several appear on one page.
+  const clip = invert ? "voliday-ring-clip-inv" : "voliday-ring-clip";
   return (
-    <span className={`inline-flex items-center gap-2 ${className}`}>
-      <svg viewBox="0 0 32 32" className="h-8 w-8" aria-hidden="true">
-        <circle cx="16" cy="16" r="15" fill={ink} />
-        <path d="M8.5 18.5c1.6 4 5.6 5.8 9.4 4.6 3.4-1 5.5-4.4 5-7.9" fill="none" stroke="#c0613f" strokeWidth="2.4" strokeLinecap="round" />
-        <path d="m21 13.6 2.4 1.6 1.5-2.5" fill="none" stroke="#c0613f" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M10 9.5 16 18l6-8.5" fill="none" stroke={invert ? "#1f3b2d" : "#f6f1e7"} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      <span className="font-serif text-2xl font-semibold tracking-tight" style={{ color: ink }}>
-        Voliday
+    <svg viewBox="0 0 100 60" className={className} aria-hidden="true">
+      <defs>
+        <clipPath id={clip}>
+          <rect x="40" y="38" width="18" height="22" />
+        </clipPath>
+      </defs>
+      <circle cx="36" cy="30" r="22" fill="none" stroke={left} strokeWidth="9" />
+      <circle cx="64" cy="30" r="22" fill="none" stroke={LOGO_CLAY} strokeWidth="9" />
+      {/* Redraw the green ring where it crosses in front, so the rings interlock. */}
+      <circle cx="36" cy="30" r="22" fill="none" stroke={left} strokeWidth="9" clipPath={`url(#${clip})`} />
+    </svg>
+  );
+}
+
+export function Logo({ className = "", invert = false }: { className?: string; invert?: boolean }) {
+  return (
+    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+      <LogoMark invert={invert} className="h-8 w-auto" />
+      <span className="font-serif text-2xl font-semibold leading-none tracking-tight" style={{ color: invert ? LOGO_CREAM : LOGO_GREEN }}>
+        voliday
       </span>
     </span>
   );
