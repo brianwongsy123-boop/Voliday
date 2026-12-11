@@ -11,7 +11,7 @@ export default function PrivacyPage() {
         <div className="prose-v mx-auto max-w-3xl">
           <h2>What this preview site does today</h2>
           <p>Forms on this preview site do not send data to any server. Submissions are stored only in your own browser&apos;s local storage, so you can see how the forms work. You can clear them by clearing site data in your browser.</p>
-          <p>This site does not use analytics or advertising cookies.</p>
+          <p>We use Vercel Web Analytics to count page views and see which pages are visited. It does not use cookies and does not identify individual visitors. This site does not use advertising cookies.</p>
           <h2>To be completed before launch</h2>
           <ul>
             <li>Who we are and how to contact our data protection officer</li>

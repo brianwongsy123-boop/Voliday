@@ -94,6 +94,10 @@ Form fields are declared as data (see `lib/formFields.ts` and the `fields` prop 
 
 ---
 
+## Analytics
+
+The site uses Vercel Web Analytics (`<Analytics />` in `app/layout.tsx`). It is cookieless and only records data on the deployed site, not during local development. To see visitor data, open the project in Vercel, go to **Analytics** and click **Enable**.
+
 ## Deploy to Vercel
 
 1. Push this repository to GitHub, GitLab or Bitbucket.
