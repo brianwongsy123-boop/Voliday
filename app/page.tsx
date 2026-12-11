@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { BackgroundVideo } from "@/components/BackgroundVideo";
 import { Artwork } from "@/components/Artwork";
 import { AseanMap } from "@/components/AseanMap";
 import { ProgrammeCard } from "@/components/cards";
@@ -40,37 +42,46 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-forest-950" aria-labelledby="hero-title">
-        <Artwork image={{ key: "hero", alt: "Two volunteers in caps and gloves collecting litter on a sandy beach" }} priority className="!absolute inset-0 -z-10 h-full w-full" sizes="100vw" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-forest-950/90 via-forest-950/65 to-forest-950/10" aria-hidden="true" />
-        <div className="container-x flex min-h-[78vh] flex-col justify-center py-20 sm:min-h-[82vh]">
+      <section data-scroll="exit" className="relative isolate overflow-hidden bg-forest-950" aria-labelledby="hero-title">
+        <div className="hero-media absolute inset-0 -z-10">
+          <Image src="/videos/hero-forest-poster.jpg" alt="" fill preload fetchPriority="high" sizes="100vw" quality={70} className="object-cover" />
+          <BackgroundVideo src="/videos/hero-forest" buttonClassName="absolute bottom-5 left-4 sm:left-8" />
+        </div>
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-forest-950/90 via-forest-950/60 to-forest-950/10" aria-hidden="true" />
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-forest-950/70 to-transparent" aria-hidden="true" />
+        <div className="hero-copy container-x flex min-h-[86vh] flex-col justify-center py-24 sm:min-h-[92vh]">
           <div className="max-w-2xl">
-            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-terracotta-200">Community-led volunteer travel · Southeast Asia</p>
+            <p className="rise mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-terracotta-200">Community-led volunteer travel · Southeast Asia</p>
             <h1 id="hero-title" className="text-[2.75rem] leading-[1.02] !text-white sm:text-6xl lg:text-7xl">
-              Your skills.
-              <br />
-              <em className="font-normal text-terracotta-200">Their plan.</em>
-              <br />
-              Lasting change.
+              <span className="rise block" style={{ animationDelay: "80ms" }}>Your skills.</span>
+              <em className="rise block font-normal text-terracotta-200" style={{ animationDelay: "200ms" }}>Their plan.</em>
+              <span className="rise block" style={{ animationDelay: "320ms" }}>Lasting change.</span>
             </h1>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/85 sm:text-xl">
+            <p className="rise mt-7 max-w-xl text-lg leading-relaxed text-white/85 sm:text-xl" style={{ animationDelay: "460ms" }}>
               We build multi-year partnerships with communities across ASEAN. They decide what&apos;s needed; professionals, students and homestay guests come back year after year to help deliver it.
             </p>
-            <div className="mt-9 flex flex-wrap gap-3">
+            <div className="rise mt-9 flex flex-wrap gap-3" style={{ animationDelay: "580ms" }}>
               <Link href="/programmes" className="btn-light">Find a programme <ArrowRight /></Link>
               <Link href="/schools" className="btn rounded-full text-white ring-1 ring-white/60 hover:bg-white/10">For schools</Link>
             </div>
           </div>
         </div>
-        <p className="absolute right-4 bottom-3 text-[10px] text-white/60">Stock photo · Unsplash</p>
+        <div className="pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/70 sm:flex" aria-hidden="true">
+          Scroll
+          <span className="block h-10 w-px overflow-hidden bg-white/20"><span className="scroll-cue block h-full w-full bg-white" /></span>
+        </div>
+        <p className="absolute right-4 bottom-3 text-[10px] text-white/60">Stock video · Mixkit</p>
       </section>
 
       {/* How it works */}
       <Section tone="white" labelledBy="how-title">
         <SectionHeading id="how-title" eyebrow="How it works" title="One community. One plan. Three kinds of visitor." lede="Each partnership runs for several years. Every visit builds on the one before." />
+        <div data-scroll className="mb-6 h-1 overflow-hidden rounded-full bg-sand-200" aria-hidden="true">
+          <div className="line-grow h-full origin-left rounded-full bg-terracotta-500" />
+        </div>
         <ol className="grid gap-px overflow-hidden rounded-[var(--radius-card)] bg-sand-300 ring-1 ring-sand-300 md:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
-            <li key={s.n} className="reveal relative bg-sand-50 p-7" style={{ transitionDelay: `${i * 80}ms` }}>
+            <li key={s.n} className="reveal relative bg-sand-50 p-7" style={{ transitionDelay: `${i * 120}ms` }}>
               <span className="font-serif text-5xl text-terracotta-500/80">{s.n}</span>
               <h3 className="mt-6 text-xl leading-snug">{s.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">{s.body}</p>
@@ -83,11 +94,11 @@ export default function Home() {
       <section className="py-16 sm:py-20" aria-labelledby="people-title">
         <div className="container-x">
           <div className="mb-10 grid gap-6 lg:grid-cols-2 lg:items-end">
-            <div>
+            <div className="reveal reveal-left">
               <p className="eyebrow mb-3">The people who make it work</p>
               <h2 id="people-title" className="text-3xl leading-tight sm:text-4xl lg:text-5xl">Professionals, students and local teams, side by side</h2>
             </div>
-            <p className="lede">Engineers and designers plan with community committees. Student groups build alongside local builders. Local coordinators lead every trip, and host families welcome every visitor.</p>
+            <p className="lede reveal reveal-right">Engineers and designers plan with community committees. Student groups build alongside local builders. Local coordinators lead every trip, and host families welcome every visitor.</p>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:grid-rows-2">
             {[
@@ -96,14 +107,42 @@ export default function Home() {
               { key: "solar", label: "Technical skills", cls: "aspect-square" },
               { key: "mangroves", label: "Restoration work", cls: "aspect-square" },
               { key: "homestayInterior", label: "Community Homestays", cls: "aspect-square" },
-            ].map((t) => (
-              <figure key={t.label} className={`reveal group relative overflow-hidden rounded-[var(--radius-card)] ${t.cls}`}>
-                <Artwork image={{ key: t.key, alt: images[t.key]?.alt ?? "" }} className="!absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-105" sizes="(min-width: 1024px) 25vw, 50vw" />
+            ].map((t, i) => (
+              <figure key={t.label} data-scroll className={`reveal reveal-zoom group relative overflow-hidden rounded-[var(--radius-card)] ${t.cls}`} style={{ transitionDelay: `${i * 90}ms` }}>
+                <div className="parallax absolute inset-0">
+                  <Artwork image={{ key: t.key, alt: images[t.key]?.alt ?? "" }} className="!absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-105" sizes="(min-width: 1024px) 25vw, 50vw" />
+                </div>
                 <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4 pt-10 text-sm font-semibold text-white">{t.label}</figcaption>
               </figure>
             ))}
           </div>
           <p className="mt-3 text-xs text-muted">Stock photos from Unsplash, shown for illustration. They are not Voliday participants or partner communities.</p>
+        </div>
+      </section>
+
+      {/* Kinetic words */}
+      <div data-scroll className="overflow-hidden border-y border-sand-300/70 py-8 sm:py-12" aria-hidden="true">
+        <p className="kinetic-a whitespace-nowrap font-serif text-[15vw] leading-none text-forest-900 sm:text-[11vw]">Listen · Plan · Build · Return · Listen · Plan · Build</p>
+        <p className="kinetic-b mt-2 whitespace-nowrap font-serif text-[15vw] leading-none italic text-transparent [-webkit-text-stroke:1.5px_var(--color-terracotta-500)] sm:text-[11vw]">Return · Listen · Plan · Build · Return · Listen · Plan</p>
+      </div>
+
+      {/* Expanding video band */}
+      <section data-scroll="sticky" className="band-track relative bg-white" aria-labelledby="return-title">
+        <div className="band-sticky overflow-hidden">
+          <div className="band-window relative isolate h-full overflow-hidden bg-forest-950">
+            <div className="band-media absolute inset-0 -z-10">
+              <Image src="/videos/coast-poster.jpg" alt="" fill sizes="100vw" quality={65} className="object-cover" />
+              <BackgroundVideo src="/videos/coast" buttonClassName="absolute bottom-5 left-4 sm:left-8" />
+            </div>
+            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-forest-950/85 via-forest-950/40 to-forest-950/20" aria-hidden="true" />
+            <div className="band-copy container-x flex h-full min-h-[80vh] flex-col items-start justify-end pb-20 sm:pb-24 lg:justify-center lg:pb-0">
+              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-terracotta-200">Why we come back</p>
+              <h2 id="return-title" className="max-w-3xl text-4xl leading-[1.05] !text-white sm:text-6xl lg:text-7xl">We don&apos;t fly in once. We return, season after season.</h2>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">Every partnership is planned over several years, so each group picks up where the last one left off, and host families earn from every visit.</p>
+              <Link href="/approach" className="btn-light mt-8">How our partnerships work <ArrowRight /></Link>
+            </div>
+            <p className="absolute right-4 bottom-3 text-[10px] text-white/60">Stock video · Mixkit</p>
+          </div>
         </div>
       </section>
 
@@ -114,7 +153,7 @@ export default function Home() {
           {(Object.keys(TRACKS) as Track[]).map((k, i) => {
             const tr = TRACKS[k];
             return (
-              <article key={k} className="card reveal group relative overflow-hidden" style={{ transitionDelay: `${i * 80}ms` }}>
+              <article key={k} className="card reveal reveal-zoom group relative overflow-hidden" style={{ transitionDelay: `${i * 140}ms` }}>
                 <Artwork image={trackImages[k]} className="aspect-[3/2]" />
                 <div className="p-6 sm:p-7">
                   <p className="eyebrow">{tr.audience}</p>
@@ -158,10 +197,10 @@ export default function Home() {
           action={<Link href="/sdg-progress" className="btn-primary">See the full progress data <ArrowRight /></Link>}
         />
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {pressingGoals.map((g) => {
-                        const count = programmesForSdg(g.sdg).length;
+          {pressingGoals.map((g, i) => {
+            const count = programmesForSdg(g.sdg).length;
             return (
-              <li key={g.sdg} className="reveal">
+              <li key={g.sdg} className="reveal" style={{ transitionDelay: `${i * 100}ms` }}>
                 <Link href={`/sdg-progress#goal-${g.sdg}`} className="group flex h-full flex-col rounded-[var(--radius-card)] bg-white p-5 ring-1 ring-sand-300 transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-card)]">
                   <SdgIcon n={g.sdg} size={72} decorative />
                   <p className="mt-4 font-serif text-lg leading-snug text-forest-900">{getSdg(g.sdg).name}</p>
@@ -200,8 +239,8 @@ export default function Home() {
       <Section tone="sand" labelledBy="featured-title">
         <SectionHeading id="featured-title" eyebrow="Sample itineraries" title="Featured programmes" action={<Link href="/programmes" className="btn-primary">See all programmes <ArrowRight /></Link>} />
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {featured.map((p) => (
-            <div key={p.slug} className="reveal"><ProgrammeCard p={p} /></div>
+          {featured.map((p, i) => (
+            <div key={p.slug} className="reveal reveal-zoom" style={{ transitionDelay: `${i * 140}ms` }}><ProgrammeCard p={p} /></div>
           ))}
         </div>
       </Section>
@@ -224,15 +263,15 @@ export default function Home() {
       {/* Ethics */}
       <Section tone="white" labelledBy="ethics-title">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
-          <div className="reveal">
+          <div className="reveal reveal-left">
             <p className="eyebrow mb-3">Our promise</p>
             <h2 id="ethics-title" className="text-3xl leading-tight sm:text-4xl lg:text-5xl">Ethics you can check</h2>
             <p className="lede mt-5">Volunteer travel can do harm. Our principles are written down, published and apply to every trip, every visitor and every member of our team.</p>
             <Link href="/approach" className="btn-ghost mt-8">Read our approach and safeguarding policy</Link>
           </div>
-          <ul className="reveal grid gap-4 sm:grid-cols-2">
-            {ethics.map((e) => (
-              <li key={e} className="flex gap-3 rounded-xl bg-sand-100 p-5 ring-1 ring-sand-300">
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {ethics.map((e, i) => (
+              <li key={e} className="reveal reveal-right flex gap-3 rounded-xl bg-sand-100 p-5 ring-1 ring-sand-300" style={{ transitionDelay: `${i * 90}ms` }}>
                 <Check className="h-6 w-6 shrink-0 text-forest-700" />
                 <span className="font-medium leading-snug">{e}</span>
               </li>

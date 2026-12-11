@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { RevealObserver } from "@/components/RevealObserver";
+import { ScrollFx } from "@/components/ScrollFx";
 import { JsonLd } from "@/components/JsonLd";
 import { site, t } from "@/content/site";
 
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <Footer />
         <RevealObserver />
+        <ScrollFx />
         <JsonLd
           data={{
             "@context": "https://schema.org",

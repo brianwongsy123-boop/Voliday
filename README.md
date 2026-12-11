@@ -62,6 +62,20 @@ Photos live in `public/images/` and are listed in `content/images.ts`. The curre
 
 For remote images (e.g. Unsplash), also add the host to `images.remotePatterns` in `next.config.ts`.
 
+### Background videos and scroll effects
+
+- **Videos** are in `public/videos/`. Each clip has a `.webm` (smaller), an `.mp4` (for Safari) and a `-poster.jpg` (shown before the video plays and for anyone who doesn't get video).
+  - `hero-forest`: "Slow aerial tour through a mist covered forest" (Mixkit clip 28342).
+  - `coast`: "Tropical island landscape view" (Mixkit clip 4692).
+  - Both are under the Mixkit Stock Video Free License. They are generic landscapes, not Voliday communities.
+- To swap a clip, keep the file names or change the `src` passed to `<BackgroundVideo>` in `app/page.tsx`. Keep each file under about 1.5 MB: 1280px wide, 10–12 seconds, no audio. For example:
+  `ffmpeg -i in.mp4 -an -t 12 -vf scale=1280:-2 -c:v libx264 -crf 30 -movflags +faststart out.mp4`
+- `components/BackgroundVideo.tsx` loads the video only after the page has loaded and pauses it when it's off screen. It has a visible pause button, and it is skipped for people who prefer reduced motion or have Data Saver on.
+- `components/ScrollFx.tsx` sets a `--p` scroll-progress value on any element with `data-scroll`. The effects themselves (hero parallax, the expanding video window, sliding words, image parallax) are plain CSS in `app/globals.css`, under "Scroll-linked effects".
+- `.reveal` elements fade in as they scroll into view. Add `reveal-left`, `reveal-right` or `reveal-zoom` for a different entrance.
+- Statistic figures count up the first time they come into view (`components/CountUp.tsx`).
+- With reduced motion turned on, all of this switches off and the page shows still images.
+
 ### SDG icons
 
 The official SDG icons (from sdgs.un.org) are in `public/sdg/`. The UN permits their informational use, unaltered and with a disclaimer (shown in the footer, set in `content/sdgs.ts`). Fundraising or commercial use needs UN permission, so check the UN's [SDG communications guidelines](https://www.un.org/sustainabledevelopment/news/communications-material/) before launch. Set `USE_OFFICIAL_SDG_ICONS = false` in `content/sdgs.ts` to switch back to Voliday's own colour tiles.

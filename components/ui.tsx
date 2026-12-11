@@ -1,3 +1,4 @@
+import { CountUp } from "./CountUp";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -130,7 +131,7 @@ export function SampleBadge({ label = t("sampleBadge"), className = "" }: { labe
 export function StatBlock({ value, label, note, invert = false }: { value: string; label: string; note?: string; invert?: boolean }) {
   return (
     <div className={`border-t-2 pt-4 ${invert ? "border-terracotta-200/60" : "border-terracotta-600"}`}>
-      <p className={`font-serif text-4xl leading-none sm:text-5xl ${invert ? "text-sand-50" : "text-forest-900"}`}>{value}</p>
+      <p className={`font-serif text-4xl leading-none sm:text-5xl ${invert ? "text-sand-50" : "text-forest-900"}`}><CountUp value={value} /></p>
       <p className={`mt-2 text-sm font-medium ${invert ? "text-forest-100" : "text-charcoal"}`}>{label}</p>
       {note && <p className={`mt-1 text-xs ${invert ? "text-forest-200" : "text-muted"}`}>{note}</p>}
     </div>

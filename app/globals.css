@@ -79,11 +79,41 @@
 
 /* ---------- Scroll reveal (progressive enhancement) ---------- */
 .reveal { opacity: 1; }
-.js .reveal:not(.is-visible) { opacity: 0; transform: translateY(18px); }
-.js .reveal { transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.js .reveal { transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.js .reveal:not(.is-visible) { opacity: 0; transform: translateY(36px); }
+.js .reveal-left:not(.is-visible) { transform: translateX(-56px); }
+.js .reveal-right:not(.is-visible) { transform: translateX(56px); }
+.js .reveal-zoom:not(.is-visible) { transform: translateY(24px) scale(0.94); }
+
+/* ---------- Hero entrance ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(0.6em); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes scroll-cue { 0% { transform: scaleY(0); transform-origin: top; } 45% { transform: scaleY(1); transform-origin: top; } 55% { transform: scaleY(1); transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+.scroll-cue { animation: scroll-cue 2.4s ease-in-out infinite; }
+
+/* ---------- Scroll-linked effects (.fx is set by ScrollFx; never set for reduced motion) ---------- */
+.fx .hero-media { transform: translateY(calc(var(--p, 0) * 18%)) scale(calc(1.04 + var(--p, 0) * 0.12)); will-change: transform; }
+.fx .hero-copy { transform: translateY(calc(var(--p, 0) * -90px)); opacity: calc(1 - var(--p, 0) * 1.6); }
+.fx .parallax { inset: -12% 0; transform: translateY(calc((var(--p, 0.5) - 0.5) * -16%)); will-change: transform; }
+.fx .line-grow { transform: scaleX(clamp(0, calc((var(--p, 1) - 0.15) * 2.4), 1)); }
+.fx .kinetic-a { transform: translateX(calc(var(--p, 0.5) * -38%)); }
+.fx .kinetic-b { transform: translateX(calc(-38% + var(--p, 0.5) * 38%)); }
+
+/* Expanding video window: the section is a tall track and the window grows to full screen as you scroll. */
+.band-window { min-height: 80vh; }
+.fx .band-track { height: 220vh; }
+.fx .band-sticky { position: sticky; top: 0; height: 100vh; }
+.fx .band-window {
+  --e: clamp(0, calc(var(--p, 1) * 2.2), 1);
+  min-height: 0; height: 100%;
+  clip-path: inset(calc((1 - var(--e)) * 14vh) calc((1 - var(--e)) * 16vw) round calc((1 - var(--e)) * 2rem));
+}
+.fx .band-window .band-media { transform: scale(calc(1.25 - var(--e) * 0.25)); }
+.fx .band-copy { --c: clamp(0, calc((var(--p, 1) - 0.4) * 4), 1); opacity: var(--c); transform: translateY(calc((1 - var(--c)) * 48px)); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .js .reveal:not(.is-visible) { opacity: 1; transform: none; }
+  .rise, .scroll-cue { animation: none; }
 }
